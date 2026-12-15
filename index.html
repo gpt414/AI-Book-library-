@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Library – A reading room for AI working agents</title>
+<meta name="description" content="Browse, borrow and put AI working agents to work. A quiet library of agents for writing, research, code and support.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+
+<!-- 1. NAVBAR -->
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-mark">A</span> Agent Library</a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="nav-links" id="menu">
+    <a href="#visitors">Visitors</a>
+    <a href="#shelves">Shelves</a>
+    <a href="#how">How it works</a>
+    <a href="#reading-list">Reading list</a>
+    <a class="btn btn-small" href="#join">Get a card</a>
+  </nav>
+</header>
+
+<!-- 2. ADVERTISEMENT -->
+<aside class="ad" aria-label="Advertisement">
+  <span class="ad-tag">Ad</span>
+  <p><strong>Lamplight Cloud</strong> – host your borrowed agents with one click. First 30 days free.</p>
+  <a href="#join">Try it</a>
+</aside>
+
+<main id="top">
+<!-- 3. HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Borrow an AI agent the way you borrow a book.</h1>
+    <p class="lead">A quiet reading room of working agents. Pick one from the shelf, give it a task, and return it when the job is done.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#shelves">Browse the shelves</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-books" aria-hidden="true">
+    <div class="book b1"><span>Arts &amp; Humanities</span></div>
+    <div class="book b2"><span>Science</span></div>
+    <div class="book b3"><span>Commerce &amp; Management</span></div>
+    <div class="book b4"><span>Engineering</span></div>
+    <div class="book b5"><span>Law &amp; Medicine</span></div>
+  </div>
+</section>
+
+<!-- 4. BODY -->
+<section class="section" id="visitors">
+  <div class="section-head">
+    <h2>Library visitors</h2>
+    <p>One chart and one table. Switch degree streams on or off to change both. Sample figures for the demo.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="panel">
+    <div class="panel-top">
+      <h3 class="panel-title">Visitors by month and degree stream</h3>
+      <div class="vchips" id="streamChips" role="group" aria-label="Show or hide degree streams"></div>
+    </div>
+    <div id="combo" role="img" aria-label="Chart of monthly visitors as books split by degree stream, with a trend line"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-top">
+      <h3 class="panel-title">Visitor table</h3>
+      <input id="tableSearch" type="search" placeholder="Search a month, e.g. Oct" aria-label="Search months">
+    </div>
+    <div class="table-wrap"><table id="vtable"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="table-note">Click a column heading to sort. Totals count only the streams that are switched on.</p>
+  </div>
+</section>
+
+<section class="section" id="shelves">
+  <div class="section-head">
+    <h2>The shelves</h2>
+    <p>Five streams. Search for an agent, or open one stream.</p>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search agents, e.g. “essay” or “code”" aria-label="Search agents">
+    <div class="chips" role="group" aria-label="Filter by degree stream">
+      <button class="chip active" data-cat="all">All streams</button>
+      <button class="chip" data-cat="arts">Arts &amp; Humanities</button>
+      <button class="chip" data-cat="science">Science</button>
+      <button class="chip" data-cat="commerce">Commerce &amp; Management</button>
+      <button class="chip" data-cat="eng">Engineering</button>
+      <button class="chip" data-cat="law">Law &amp; Medicine</button>
+    </div>
+  </div>
+  <div id="shelves-list"></div>
+  <p class="empty" id="empty" hidden>No agents on that shelf yet. Try another word.</p>
+</section>
+
+<section class="section how" id="how">
+  <div class="section-head"><h2>How it works</h2></div>
+  <ol class="steps">
+    <li><h3>Choose</h3><p>Open an agent’s cover to see what it can do and what it needs.</p></li>
+    <li><h3>Borrow</h3><p>Connect it to your files or tools. It starts working in minutes.</p></li>
+    <li><h3>Return</h3><p>Get the finished result, then return the agent or renew it.</p></li>
+  </ol>
+</section>
+
+<section class="section" id="reading-list">
+  <div class="section-head"><h2>Reading list</h2><p>What readers say after a week with their agent.</p></div>
+  <div class="quotes">
+    <blockquote>“The Research Reader read forty papers overnight and gave me a clean summary.”<cite>Meera, Science student</cite></blockquote>
+    <blockquote>“The Ledger Helper explained my accounting entries until they finally made sense.”<cite>Arjun, Commerce student</cite></blockquote>
+    <blockquote>“Debug Buddy found the bug in my project in minutes.”<cite>Sana, Engineering student</cite></blockquote>
+  </div>
+</section>
+
+<section class="section join" id="join">
+  <h2>Get your library card</h2>
+  <p>Join the waiting list. We will write when your first agent is ready.</p>
+  <form id="joinForm" novalidate>
+    <label for="email" class="sr">Email address</label>
+    <input id="email" type="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Join the list</button>
+  </form>
+  <p class="form-msg" id="formMsg" role="status"></p>
+</section>
+</main>
+
+<!-- 5. FOOTER -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark">A</span> Agent Library</a>
+      <p class="foot-note">A reading room for AI working agents.</p>
+    </div>
+    <div><h4>Library</h4><a href="#visitors">Visitors</a><a href="#shelves">Shelves</a><a href="#how">How it works</a><a href="#reading-list">Reading list</a></div>
+    <div><h4>Company</h4><a href="#join">Join</a><a href="#top">Contact</a><a href="#top">Privacy</a></div>
+  </div>
+  <p class="copy">© 2026 Agent Library. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
